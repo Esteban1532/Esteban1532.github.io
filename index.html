@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esteban Reinoso · Desarrollador de Software Full Stack</title>
+<meta name="description" content="Portafolio de Esteban Reinoso, desarrollador de software full stack en Bogotá: Angular, React, Next.js, Python, FastAPI, Django, SQL Server y PostgreSQL.">
+<meta property="og:title" content="Esteban Reinoso · Desarrollador de Software Full Stack">
+<meta property="og:description" content="Aplicaciones web de punta a punta con Angular, React, Next.js, Python y bases de datos relacionales.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f3ee; --surface:#fffdf9; --ink:#1c1b19; --muted:#5f5b55; --line:#e3ddd3;
+    --accent:#1f4e79; --accent-soft:#e4ecf4; --warm:#b4532a;
+    --radius:14px; --max:1080px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#121417; --surface:#1a1d21; --ink:#ece8e1; --muted:#a29d95; --line:#2c3036;
+      --accent:#8fb6dc; --accent-soft:#1f2a36; --warm:#e08a5f; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  nav .brand{font-family:Fraunces,serif;font-weight:650;color:var(--ink);font-size:18px}
+  nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:14px}
+  nav ul a{color:var(--muted)}
+  nav ul a:hover{color:var(--ink);text-decoration:none}
+
+  header{padding:88px 0 64px}
+  .eyebrow{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--warm);letter-spacing:.04em;margin:0 0 18px}
+  h1{font-family:Fraunces,serif;font-weight:650;font-size:clamp(40px,6vw,68px);line-height:1.04;letter-spacing:-.02em;margin:0 0 22px;max-width:18ch}
+  .lead{font-size:19px;color:var(--muted);max-width:60ch;margin:0 0 32px}
+  .actions{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;border:1px solid var(--line);color:var(--ink);font-weight:500;font-size:15px;background:var(--surface)}
+  .btn:hover{text-decoration:none;border-color:var(--accent)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+  .btn svg{width:18px;height:18px}
+
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  h2{font-family:Fraunces,serif;font-weight:650;font-size:32px;letter-spacing:-.01em;margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 36px;max-width:62ch}
+
+  .job{display:grid;grid-template-columns:200px 1fr;gap:28px;padding:26px 0;border-bottom:1px solid var(--line)}
+  .job:last-child{border-bottom:0}
+  .job .when{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted);padding-top:4px}
+  .job h3{margin:0;font-size:19px}
+  .job .org{color:var(--accent);font-weight:500;margin:2px 0 10px}
+  .job p{margin:0 0 10px;color:var(--ink)}
+  .job ul{margin:0 0 12px;padding-left:18px;color:var(--muted)}
+  .job li{margin:4px 0}
+
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  @media (max-width:760px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column}
+  .card .tag{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--warm);margin:0 0 10px}
+  .card h3{margin:0 0 8px;font-size:20px;line-height:1.3}
+  .card p{margin:0 0 16px;color:var(--muted);font-size:15px;flex:1}
+  .links{display:flex;gap:16px;font-size:14px;font-weight:500;margin-top:14px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-family:"JetBrains Mono",monospace;font-size:12px;padding:3px 9px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
+
+  .skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px}
+  .skills h3{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 12px;font-weight:600}
+
+  .about{display:grid;grid-template-columns:1.4fr 1fr;gap:48px}
+  .facts{list-style:none;margin:0;padding:0}
+  .facts li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .facts li span:first-child{color:var(--muted)}
+
+  footer{padding:56px 0 72px;border-top:1px solid var(--line)}
+  footer h2{margin-bottom:12px}
+  footer .small{color:var(--muted);font-size:13px;margin-top:40px}
+
+  @media (max-width:760px){
+    nav ul{display:none}
+    header{padding:56px 0 40px}
+    .job{grid-template-columns:1fr;gap:6px}
+    .about{grid-template-columns:1fr;gap:28px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#">Esteban Reinoso</a>
+    <ul>
+      <li><a href="#experiencia">Experiencia</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#habilidades">Habilidades</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Desarrollador de Software Full Stack · Bogotá, Colombia</p>
+    <h1>Construyo aplicaciones web de punta a punta.</h1>
+    <p class="lead">Frontend con Angular, React y Next.js, APIs con Python y Node.js, y bases de datos en SQL Server y PostgreSQL. Hoy desarrollo el sistema de gestión contractual de una ESE hospitalaria, y en mis proyectos propios llevo las aplicaciones hasta producción.</p>
+    <div class="actions">
+      <a class="btn primary" href="#proyectos">Ver proyectos</a>
+      <a class="btn" href="https://github.com/Esteban1532" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+        GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/estebanreinoso-779295346" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        LinkedIn</a>
+      <a class="btn" href="mailto:reinosoesteban73@gmail.com">Escríbeme</a>
+    </div>
+  </div>
+</header>
+
+<section id="sobre-mi">
+  <div class="wrap about">
+    <div>
+      <h2>Sobre mí</h2>
+      <p>Soy estudiante de octavo semestre de Ingeniería de Sistemas en la Universidad Cooperativa de Colombia y trabajo como desarrollador desde 2023. Empecé construyendo componentes para SharePoint, pasé por soporte y análisis de sistemas, y hoy trabajo de lado a lado: desde la base de datos y la API hasta la pantalla que usa la persona.</p>
+      <p>Me gusta entender el proceso antes de escribir código. En el hospital eso significa sentarme con las áreas jurídica y financiera para traducir el manual de contratación en un flujo que el sistema pueda seguir; en mis proyectos, empezar por quién va a usar la aplicación y qué necesita resolver.</p>
+    </div>
+    <ul class="facts">
+      <li><span>Ubicación</span><span>Bogotá, Colombia</span></li>
+      <li><span>Rol</span><span>Full Stack · Frontend · Backend</span></li>
+      <li><span>Experiencia</span><span>Desde 2023</span></li>
+      <li><span>Formación</span><span>Ingeniería de Sistemas (8.º sem.)</span></li>
+      <li><span>Idiomas</span><span>Español nativo, inglés B1</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="wrap">
+    <h2>Experiencia</h2>
+    <p class="sub">Los sistemas de mis empleadores no son públicos, así que aquí cuento qué hice y con qué tecnologías.</p>
+
+    <div class="job">
+      <div class="when">Oct 2026 – hoy</div>
+      <div>
+        <h3>Desarrollador de Software Full Stack</h3>
+        <div class="org">ESE Hospital Manuel Elkin Patarroyo · HMEP SIGA</div>
+        <p>Sistema que gestiona la contratación pública del hospital de principio a fin: Plan Anual de Adquisiciones, necesidades, estudios previos, contrato, legalización, informes de supervisión, pagos de Tesorería, otrosí y liquidación.</p>
+        <ul>
+          <li>API REST en FastAPI y SQLAlchemy organizada en capas: controladores, servicios, repositorios y DTO.</li>
+          <li>Frontend en Angular 22 con Angular Material.</li>
+          <li>Base de datos en SQL Server versionada con más de 45 scripts de migración y auditoría en cada tabla.</li>
+          <li>Autenticación JWT con token de renovación, contraseñas con PBKDF2 y permisos por rol en cada endpoint.</li>
+          <li>Carga masiva desde Excel y generación de documentos PDF.</li>
+        </ul>
+        <div class="chips"><span class="chip">Angular</span><span class="chip">TypeScript</span><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">SQLAlchemy</span><span class="chip">SQL Server</span><span class="chip">JWT</span></div>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when">Sep 2026 – Oct 2026</div>
+      <div>
+        <h3>Desarrollador SharePoint (SPFx)</h3>
+        <div class="org">FCDS · Intranet corporativa en Microsoft 365</div>
+        <p>Nueve web parts en React y TypeScript para la intranet: encabezado, carrusel, noticias, gestión documental, biblioteca y botones personalizados. Los editores los configuran desde SharePoint sin tocar código. Incluyó una librería compartida, el empaquetado para el catálogo de aplicaciones, la documentación técnica y el manual de capacitación.</p>
+        <div class="chips"><span class="chip">SPFx</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Fluent UI</span><span class="chip">PnP</span></div>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when">Mar 2026 – Ago 2026</div>
+      <div>
+        <h3>Analista de Sistemas</h3>
+        <div class="org">AerCaribe</div>
+        <p>Plataforma automatizada de inventario con Python y PostgreSQL, levantamiento de requerimientos, diagnóstico de fallas y administración de la infraestructura del área comercial.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">PostgreSQL</span></div>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when">Mar 2023 – Nov 2024</div>
+      <div>
+        <h3>Desarrollador Junior</h3>
+        <div class="org">Silverit S.A.S.</div>
+        <p>Soluciones a la medida para SharePoint con SPFx: web parts para gestión documental y flujos internos, pruebas, documentación y trabajo en equipo con Git.</p>
+        <div class="chips"><span class="chip">SPFx</span><span class="chip">JavaScript</span><span class="chip">Git</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="wrap">
+    <h2>Proyectos</h2>
+    <p class="sub">Aplicaciones que construí completas, desde el modelo de datos hasta el despliegue.</p>
+    <div class="grid">
+
+      <article class="card">
+        <p class="tag">E-commerce · en producción</p>
+        <h3>Universo Detalles</h3>
+        <p>Tienda en línea de una tienda de regalos en Tocancipá. Tiene catálogo por categorías, carrito y pago con descuento automático de inventario. El administrador entra a su panel con un código enviado al correo, recibe avisos de cada venta y los clientes pueden recuperar su contraseña.</p>
+        <div class="chips"><span class="chip">Next.js 16</span><span class="chip">React 19</span><span class="chip">TypeScript</span><span class="chip">Tailwind</span><span class="chip">PostgreSQL</span><span class="chip">Vercel</span></div>
+        <div class="links"><a href="https://opalo-universo-detalles.vercel.app" target="_blank" rel="noopener">Ver sitio ↗</a><a href="https://github.com/Esteban1532/opalo-universo-detalles" target="_blank" rel="noopener">Código ↗</a></div>
+      </article>
+
+      <article class="card">
+        <p class="tag">Impacto ambiental · en producción</p>
+        <h3>Cuenca Viva</h3>
+        <p>Plataforma para reportar y seguir casos de contaminación del agua, empezando por la quebrada La Nutria en Bogotá. Incluye mapa en vivo, reportes de campo con GPS y foto, casos por estados que se asignan a la entidad responsable, mediciones de calidad del agua y una simulación de Monte Carlo del impacto.</p>
+        <div class="chips"><span class="chip">Next.js 15</span><span class="chip">Supabase</span><span class="chip">PostgreSQL RLS</span><span class="chip">Leaflet</span><span class="chip">Vercel</span></div>
+        <div class="links"><a href="https://cuenca-viva-tau.vercel.app" target="_blank" rel="noopener">Ver sitio ↗</a><a href="https://github.com/Esteban1532/cuenca-viva" target="_blank" rel="noopener">Código ↗</a></div>
+      </article>
+
+      <article class="card">
+        <p class="tag">IA aplicada · equipo Scrum</p>
+        <h3>ICA Bienestar Animal</h3>
+        <p>Evaluación del bienestar animal en granjas de conejos según la Resolución 205 de 2022. Calcula puntajes y diagnóstico de forma automática y genera recomendaciones con Gemini (con reglas de respaldo), planes de mejora, certificados, estadísticas y reportes en PDF. Tiene 26 pruebas automatizadas.</p>
+        <div class="chips"><span class="chip">Angular</span><span class="chip">NestJS</span><span class="chip">TypeORM</span><span class="chip">PostgreSQL</span><span class="chip">Gemini</span><span class="chip">Google Cloud</span></div>
+      </article>
+
+      <article class="card">
+        <p class="tag">Salud · prototipo con pruebas</p>
+        <h3>SGCO · Consultorio odontológico</h3>
+        <p>Agenda de citas que no permite cruces de horario, historia clínica con control de acceso y auditoría, planes de tratamiento con pagos y abonos, y recordatorios. Tiene 66 pruebas unitarias y funcionales.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Django 5.2</span><span class="chip">PostgreSQL</span><span class="chip">Bootstrap</span></div>
+        <div class="links"><a href="https://github.com/Esteban1532/sgco" target="_blank" rel="noopener">Código ↗</a></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="habilidades">
+  <div class="wrap">
+    <h2>Habilidades</h2>
+    <p class="sub">Las herramientas con las que trabajo a diario y las que he usado en proyectos reales.</p>
+    <div class="skills">
+      <div><h3>Frontend</h3><div class="chips"><span class="chip">Angular</span><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Angular Material</span><span class="chip">Tailwind CSS</span><span class="chip">Fluent UI</span></div></div>
+      <div><h3>Backend</h3><div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Django</span><span class="chip">NestJS</span><span class="chip">Node.js</span><span class="chip">API REST</span><span class="chip">SQLAlchemy</span><span class="chip">TypeORM</span></div></div>
+      <div><h3>Datos</h3><div class="chips"><span class="chip">SQL Server</span><span class="chip">PostgreSQL</span><span class="chip">Supabase</span><span class="chip">SQLite</span><span class="chip">pandas</span></div></div>
+      <div><h3>Plataformas</h3><div class="chips"><span class="chip">SharePoint (SPFx)</span><span class="chip">Vercel</span><span class="chip">Google Cloud</span><span class="chip">Docker</span><span class="chip">Git</span><span class="chip">GitHub</span></div></div>
+      <div><h3>Seguridad</h3><div class="chips"><span class="chip">JWT</span><span class="chip">Roles y permisos</span><span class="chip">bcrypt / PBKDF2</span><span class="chip">Row Level Security</span></div></div>
+      <div><h3>Forma de trabajo</h3><div class="chips"><span class="chip">Scrum</span><span class="chip">Requerimientos</span><span class="chip">UML</span><span class="chip">Pruebas</span><span class="chip">Documentación</span></div></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contacto">
+  <div class="wrap">
+    <h2>¿Hablamos?</h2>
+    <p class="sub">Busco un cargo como desarrollador Full Stack, Frontend o Backend. Si tienes una vacante o un proyecto, escríbeme.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:reinosoesteban73@gmail.com">reinosoesteban73@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/estebanreinoso-779295346" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/Esteban1532" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p class="small">© 2026 Esteban Reinoso</p>
+  </div>
+</footer>
+
+</body>
+</html>
